@@ -10,57 +10,40 @@
 <meta property="og:site_name" content="EberNar">
 <meta property="og:title" content="EberNar · Sistemas y Transformación Digital">
 <meta property="og:description" content="El antes manual y el después digital de cada proyecto: Power Platform, Power BI, SharePoint y dashboards con código propio.">
-<meta name="theme-color" content="#0E4A3D">
-<meta property="og:image" content="favicon.svg">
+<meta name="theme-color" content="#A3B285">
+<meta property="og:image" content="https://ebernargit.github.io/EberNar/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/sitio.css">
 <link rel="stylesheet" href="assets/diseno.css">
-<script>try{var t=localStorage.getItem("ebr-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var t;try{t=localStorage.getItem("ebr-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
 <body>
 <a class="skip" href="#/">Saltar al contenido</a>
-<header class="band">
+<header class="top" id="top">
   <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="#/" aria-label="EberNar, inicio">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22 14 6h8l-8 16z" fill="currentColor" opacity=".55"/><path d="M12 26l8-16h8l-8 16z" fill="currentColor"/></svg>
-        EberNar
-      </a>
-      <div class="seg-row">
+    <a class="brand" href="#/" aria-label="EberNar">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22 14 6h8l-8 16z" fill="currentColor" opacity=".55"/><path d="M12 26l8-16h8l-8 16z" fill="currentColor"/></svg>
+      EberNar
+    </a>
+    <nav class="menu" id="nav" aria-label="Secciones"></nav>
+    <div class="acciones">
       <div class="seg" id="segLang" data-pos="0" role="group" aria-label="Idioma">
         <span class="thumb"></span>
         <button type="button" data-v="es" lang="es" aria-pressed="true">ES</button>
         <button type="button" data-v="en" lang="en" aria-pressed="false">EN</button>
       </div>
-      <div class="seg" id="segTheme" data-pos="0" role="group" aria-label="Tema">
-        <span class="thumb"></span>
-        <button type="button" data-v="light" aria-pressed="true">Claro</button>
-        <button type="button" data-v="dark" aria-pressed="false">Oscuro</button>
-      </div>
-      </div>
-    </div>
-    <nav class="navpills" id="nav" aria-label="Secciones"></nav>
-    <div class="hello">
-      <div>
-        <p class="greet" id="greet">Hola, soy</p>
-        <h1 id="vTitle" tabindex="-1">EberNar</h1>
-        <p class="sub" id="vSub">Coordinador de Sistemas y Transformación Digital.</p>
-        <div class="hero-cta" id="heroCta"></div>
-      </div>
-      <div class="controls">
-        <label class="search">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Buscar proyecto: fotos, bono, almacén…" autocomplete="off" aria-label="Buscar proyectos">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
-      </div>
+      <button type="button" class="redondo" id="btnTema"></button>
+      <button type="button" class="redondo" id="btnMenu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
+
+<section class="hero" id="hero"></section>
 
 <div class="wrap layout">
   <nav class="side" id="side" aria-label="Índice"></nav>
@@ -77,9 +60,11 @@
   </div>
 </footer>
 
+<script src="assets/arte.js"></script>
 <script src="assets/proyectos.js"></script>
 <script src="assets/demos.js"></script>
 <script src="assets/i18n.js"></script>
+<script src="assets/portada.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

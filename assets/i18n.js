@@ -1,4 +1,4 @@
-/* Textos de la interfaz y traducción al inglés de los datos de proyectos.proyectos.js sigue siendo la fuente en español.
+/* Textos de la interfaz y traducción al inglés de los datos de proyectos. proyectos.js sigue siendo la fuente en español.
    Para traducir un proyecto nuevo, agrega su id en EN.p con los mismos campos. Lo que falte se muestra en español. */
 
 const UI = {
@@ -6,10 +6,19 @@ const UI = {
     skip: "Saltar al contenido", theme: "Tema", light: "Claro", dark: "Oscuro", lang: "Idioma", sections: "Secciones", index: "Índice",
     search: "Buscar proyecto: fotos, bono, almacén…", searchLabel: "Buscar proyectos",
     nav: { inicio: "Inicio", proyectos: "Proyectos", dashboards: "Dashboards", soporte: "Soporte TI", "sobre-mi": "Sobre mí" },
-    heroTitle: "Digitalizo procesos y los convierto en datos para decidir",
+    hero: ["Menos", "papel.", "Más datos."], sticker: "DIGITALIZANDO PROCESOS · CON DATOS Y KPIS · ", years: "años", fines: "Multas", finesSub: "con evidencia por foto", att: "Asistencia", attSub: "con MinePresente",
     heroProof: "Las multas bajaron 90% con SMS Files, un proyecto con evidencia por foto en cerca de 3,000 habitaciones al día.",
     cta: "Escríbeme por WhatsApp", ctaProof: "Ver el proyecto",
-    tagTitle: "Menos papel y menos correos. Más decisiones con datos que todos pueden ver.",
+    tagTitle: "Primero entiendo cómo trabaja la gente. Después construyo la herramienta, la documento y doy soporte a quienes la usan.",
+    marq: ["−90% en multas", "Power Apps", "Accesos: 5 días → 1 día", "Power Automate", "−95% en pérdida de prendas", "Power BI", "Asistencia: 75% → 95%", "SharePoint", "Vacantes: 1 mes → 15–20 días", "SAP"],
+    fT: ["¿Qué proceso", "te quita tiempo?"], fS: "Elige un área y lo que necesitas. Los tres proyectos de la derecha cambian con tu respuesta.", fQ1: "¿En qué área?", fQ2: "¿Qué necesitas?", fTop: "Tus tres proyectos", fLive: "Cambia con tu respuesta",
+    needs: { papel: ["Dejar el papel", "Formularios, fotos y registros digitales"], autorizar: ["Autorizar sin correos", "Avisos y aprobaciones con seguimiento"], ver: ["Ver los números", "Tableros con indicadores por área"] },
+    sT: ["Del papel", "a la evidencia."], sDrag: "Arrastra para comparar el antes y el después", sCap: "Ilustración del proceso. El «antes» era una comanda en papel; el «después», la app.",
+    comp: ["Comanda de limpieza", "Módulo B · turno A", "Sin foto, sin hora, sin detalle", "SMS Files", "Habitación B-204", "Antes", "Después", ["Ventanas", "Tendido de cama", "Barrido"], "Enviado al cliente"],
+    rT: ["Resultados", "que se cuentan."], rS: "Cada cifra viene de un proyecto real. Abre la tarjeta para ver cómo se hizo.",
+    dT: ["Cada área", "con su tablero."], dS: "Indicadores, gráficas y metas pensados para quien los usa. Cambia de área y de periodo.", dOpen: "Abrir este tablero", dTabs: "Tablero",
+    cT: ["¿Un proceso", "todavía en papel?"], cS: "Cuéntame cómo lo hacen hoy y te digo qué se puede digitalizar.", openMenu: "Abrir menú", closeMenu: "Cerrar menú", toDark: "Cambiar a tema oscuro", toLight: "Cambiar a tema claro",
+    again: "Ver de nuevo", nextStep: "Siguiente", asTable: "Ver como tabla",
     who: "Quién soy", whoText: (m, p) => `Soy ${m}, ${p}. En cada proyecto muestro el antes manual y el después digital, con una demo que puedes probar.`,
     seeProjects: "Ver proyectos", contact: "Contacto", star: "Proyecto estrella", before: "Antes", after: "Después", seeHow: "Ver cómo funciona",
     tools: "Herramientas que uso", areasWorked: "Áreas con las que he trabajado", tapArea: "Toca un área para ver sus proyectos.", orTool: "O por herramienta:",
@@ -32,10 +41,19 @@ const UI = {
     skip: "Skip to content", theme: "Theme", light: "Light", dark: "Dark", lang: "Language", sections: "Sections", index: "Index",
     search: "Search projects: photos, bonus, warehouse…", searchLabel: "Search projects",
     nav: { inicio: "Home", proyectos: "Projects", dashboards: "Dashboards", soporte: "IT support", "sobre-mi": "About me" },
-    heroTitle: "I digitize processes and turn them into data you can decide with",
+    hero: ["Less", "paper.", "More data."], sticker: "DIGITIZING PROCESSES · WITH DATA AND KPIS · ", years: "years", fines: "Fines", finesSub: "with photo evidence", att: "Attendance", attSub: "with MinePresente",
     heroProof: "Fines dropped 90% with SMS Files, a photo evidence project covering about 3,000 rooms a day.",
     cta: "Message me on WhatsApp", ctaProof: "See the project",
-    tagTitle: "Less paper and fewer emails. More decisions backed by data everyone can see.",
+    tagTitle: "First I learn how people work. Then I build the tool, document it and support the people who use it.",
+    marq: ["−90% in fines", "Power Apps", "Access: 5 days → 1 day", "Power Automate", "−95% garment loss", "Power BI", "Attendance: 75% → 95%", "SharePoint", "Vacancies: 1 month → 15–20 days", "SAP"],
+    fT: ["Which process", "slows you down?"], fS: "Pick an area and what you need. The three projects on the right change as you answer.", fQ1: "Which area?", fQ2: "What do you need?", fTop: "Your three projects", fLive: "Updates as you answer",
+    needs: { papel: ["Drop the paper", "Digital forms, photos and records"], autorizar: ["Approve without email", "Alerts and approvals you can track"], ver: ["See the numbers", "Dashboards with indicators by area"] },
+    sT: ["From paper", "to evidence."], sDrag: "Drag to compare before and after", sCap: "Illustration of the process. “Before” was a paper slip; “after” is the app.",
+    comp: ["Cleaning slip", "Module B · shift A", "No photo, no time, no detail", "SMS Files", "Room B-204", "Before", "After", ["Windows", "Bed making", "Sweeping"], "Sent to client"],
+    rT: ["Results", "you can count."], rS: "Each figure comes from a real project. Open the card to see how it was done.",
+    dT: ["Every area", "with its dashboard."], dS: "Indicators, charts and targets designed for the people who use them. Change the area and the period.", dOpen: "Open this dashboard", dTabs: "Dashboard",
+    cT: ["Is a process", "still on paper?"], cS: "Tell me how you do it today and I will tell you what can be digitized.", openMenu: "Open menu", closeMenu: "Close menu", toDark: "Switch to dark theme", toLight: "Switch to light theme",
+    again: "Watch again", nextStep: "Next", asTable: "View as table",
     who: "Who I am", whoText: (m, p) => `I am ${m}, ${p}. Each project shows the manual before and the digital after, with a demo you can try.`,
     seeProjects: "See projects", contact: "Contact", star: "Featured project", before: "Before", after: "After", seeHow: "See how it works",
     tools: "Tools I use", areasWorked: "Areas I have worked with", tapArea: "Tap an area to see its projects.", orTool: "Or by tool:",
@@ -57,6 +75,16 @@ const UI = {
 };
 
 const EN = {
+  /* textos de los tableros (demos.js, tablero) */
+  tab: { "Periodo": "Period", "Semana": "Week", "Mes": "Month", "Trimestre": "Quarter", "Día": "Day", "Valor": "Value", "Avance": "Progress", "Meta": "Target", "✓ cumple": "✓ on target", "✗ bajo meta": "✗ below target",
+    "semana anterior": "previous week", "mes anterior": "previous month", "trimestre anterior": "previous quarter", "Datos de ejemplo, no son cifras reales.": "Sample data, not real figures.",
+    "Listo: indicadores, gráficas y tabla se recalculan con el periodo.": "Done: indicators, charts and table recalculate with the period.", "Arriba están los indicadores clave con su cambio contra el periodo anterior. Cambia el periodo a": "Above are the key indicators with their change against the previous period. Change the period to",
+    "Lun": "Mon", "Mar": "Tue", "Mié": "Wed", "Jue": "Thu", "Vie": "Fri", "Sáb": "Sat", "S1": "W1", "S2": "W2", "S3": "W3", "S4": "W4",
+    "Avance contra el plan": "Progress against plan", "Toneladas por frente": "Tons by front", "Disponibilidad de equipo": "Equipment availability", "Toneladas movidas": "Tons moved", "Asistencia del turno": "Shift attendance", "Incidentes": "Incidents", "Frente A": "Front A", "Frente B": "Front B", "Frente C": "Front C", "Camiones": "Trucks", "Palas": "Shovels", "Perforadoras": "Drills", "Equipo auxiliar": "Auxiliary",
+    "Salidas de almacén": "Warehouse issues", "Nivel de servicio acumulado": "Cumulative service level", "Inventario por categoría": "Inventory by category", "Cumplimiento de surtido por área": "Supply compliance by area", "Rotación de inventario": "Inventory turnover", "Nivel de servicio": "Service level", "Artículos bajo mínimo": "Items below minimum", "Valor de inventario": "Inventory value", "Materia prima": "Raw materials", "Refacciones": "Spare parts", "Limpieza": "Cleaning", "EPP": "PPE", "Comedor": "Dining hall", "Hotelería": "Hospitality", "Mantenimiento": "Maintenance", "RH": "HR",
+    "Facturación por periodo (miles de pesos)": "Billing (thousands of pesos)", "Gasto acumulado contra presupuesto": "Spending against budget", "Costos por rubro": "Costs by category", "Facturación contra meta por cliente": "Billing against target by client", "Facturación": "Billing", "Costo de materiales": "Material cost", "Margen": "Margin", "Cuentas por cobrar": "Receivables", "Materiales": "Materials", "Nómina": "Payroll", "Servicios": "Services", "Otros": "Other", "Cliente A": "Client A", "Cliente B": "Client B", "Cliente C": "Client C", "Cliente D": "Client D",
+    "Habitaciones limpiadas": "Rooms cleaned", "Ocupación acumulada": "Cumulative occupancy", "Estado de las habitaciones": "Room status", "Cumplimiento del checklist por turno": "Checklist compliance by shift", "Ocupación": "Occupancy", "Habitaciones limpias": "Clean rooms", "Tiempo de limpieza": "Cleaning time", "Satisfacción": "Satisfaction", "4.6 de 5": "4.6 of 5", "4.5 de 5": "4.5 of 5", "Limpias": "Clean", "En limpieza": "Being cleaned", "Ocupadas": "Occupied", "Turno A": "Shift A", "Turno B": "Shift B", "Turno C": "Shift C",
+    "Servicios atendidos": "Services delivered", "Cumplimiento general de metas": "Overall target compliance", "Plantilla por área": "Headcount by area", "Cumplimiento de metas por área": "Target compliance by area", "Cumplimiento general": "Overall compliance", "Asistencia": "Attendance", "Rotación mensual": "Monthly turnover", "Operación": "Operations", "Almacén": "Warehouse", "Administración": "Administration" },
   perfil: {
     puesto: "Systems and Digital Transformation Coordinator",
     frase: "Over 4 years digitizing processes and automating information so management can decide with tangible data and KPIs.",

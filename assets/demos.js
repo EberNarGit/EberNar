@@ -50,7 +50,7 @@ const row = (b, small = "", right = "") => `<div class="mk-row"><div class="grow
 const phone = (t, sub, body, cls = "", attr = "") => `<div class="dev-wrap"><div class="dev ${cls}"><div class="dev-screen"><div class="mk-status" aria-hidden="true"><span>9:41</span><span>●●●</span></div><div class="mk-bar"><div><b>${t}</b><small>${sub}</small></div></div><div class="mk-body" ${attr}>${body}</div></div></div></div>`;
 const hbar = (l, v, max, cls = "", u = "") => `<div class="hbar"><span>${l}</span><div class="mk-bar-pp ${cls}"><i style="width:${Math.min(100, v / max * 100)}%"></i></div><b>${v}${u}</b></div>`;
 const okMsg = t => `<div class="sent"><span class="ok-ico">${svg("check")}</span><b>${t}</b></div>`;
-const tabla = (heads, rows) => `<details class="tbl"><summary>Ver como tabla</summary><table class="tblx"><thead><tr>${heads.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></details>`;
+const tabla = (heads, rows) => `<details class="tbl"><summary>${T().asTable}</summary><table class="tblx"><thead><tr>${heads.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></details>`;
 
 /* ── gráficas dibujadas con SVG, sin librerías ──
    shortcut: el detalle al pasar el cursor usa <title> nativo; cambiar a tooltip propio si se necesitan series múltiples. */
@@ -382,7 +382,7 @@ function mountDemo(root) {
     root.innerHTML = d.view(s);
     root.querySelectorAll("[data-bottom]").forEach(e => e.scrollTop = e.scrollHeight);
     const g = d.guia(s);
-    bar.innerHTML = `<p>${g.fin ? svg("check") : ""}<span>${g.t}</span></p>` + (g.fin ? `<button type="button" class="btn ghost" data-g="re">${svg("redo")}Ver de nuevo</button>` : `<button type="button" class="btn" data-g="next" aria-disabled="${!g.sel}">Siguiente ${svg("arrow")}</button>`);
+    bar.innerHTML = `<p>${g.fin ? svg("check") : ""}<span>${g.t}</span></p>` + (g.fin ? `<button type="button" class="btn ghost" data-g="re">${svg("redo")}${T().again}</button>` : `<button type="button" class="btn" data-g="next" aria-disabled="${!g.sel}">${T().nextStep} ${svg("arrow")}</button>`);
     bar.classList.toggle("fin", !!g.fin);
     if (g.sel && !g.set) root.querySelector(g.sel + ":not(:disabled)")?.classList.add("hint");
     // al redibujar se pierde el foco del teclado: se devuelve al mismo botón
@@ -429,30 +429,32 @@ Object.assign(DEMOS, {
 
 /* tablero({ rangos:{ Nombre:{ t, prev, k:[[indicador, valor, cambio, 1 si es bueno]], b:[[etiqueta, n]], l:[n], d:[[etiqueta, n]], a:[[etiqueta, %]] } }, titulos, meta, unit })
    shortcut: cada tablero tiene dos rangos fijos; conectar a una API real si se necesitan más. */
+/* tr: los tableros salen en la portada, así que sus textos se traducen con EN.tab (i18n.js) */
+const tr = s => lang === "en" ? EN.tab[s] || s : s;
 const tablero = ({ rangos, tb, tl, td, ta, meta, unit = "" }) => ({
   state: () => ({ rango: Object.keys(rangos)[0], vis: {} }),
   view: s => {
-    const d = rangos[s.rango], b = d.b.map(x => ({ l: x[0], v: x[1] })), l = d.b.map((x, i) => ({ l: x[0], v: d.l[i] })), dn = d.d.map(x => ({ l: x[0], v: x[1] }));
-    return `<div class="panel"><div class="demo-top"><div class="mk-chips" role="group" aria-label="Periodo">${Object.keys(rangos).map(k => B("rango", k, k, "mk-chip", `aria-pressed="${s.rango === k}"`)).join("")}</div></div>
-      <div class="kpis">${d.k.map(k => `<div class="fig"><span>${k[0]}</span><b>${k[1]}</b><small class="${k[3] ? "txt-ok" : "txt-bad"}">${k[3] ? "✓" : "!"} ${k[2]} <i>vs. ${d.prev}</i></small></div>`).join("")}</div>
-      <div class="charts"><div class="chart"><h4>${tb}<small>Gráfica de barras</small></h4>${bars(b, { unit, label: tb })}</div>
-      <div class="chart"><h4>${tl}<small>Gráfica de línea · porcentaje de la meta</small></h4>${line(l, { unit: "%", label: tl })}</div>
-      <div class="chart"><h4>${td}<small>Gráfica de dona</small></h4>${donut(dn, { label: td })}</div></div>
-      <div class="charts one"><div class="chart"><h4>${ta}<small>Meta: ${meta}% o más</small></h4>${d.a.map(x => hbar(`${x[0]} <span class="${x[1] >= meta ? "txt-ok" : "txt-bad"}">${x[1] >= meta ? "✓ cumple" : "✗ bajo meta"}</span>`, x[1], 100, "", "%")).join("")}</div></div>
-      ${tabla([d.t, "Valor", "Avance"], b.map((x, i) => [x.l, fmt(x.v) + unit, l[i].v + "%"]))}
-      <p class="mk-note">Datos de ejemplo, no son cifras reales.</p></div>`;
+    const d = rangos[s.rango], b = d.b.map(x => ({ l: tr(x[0]), v: x[1] })), l = d.b.map((x, i) => ({ l: tr(x[0]), v: d.l[i] })), dn = d.d.map(x => ({ l: tr(x[0]), v: x[1] }));
+    return `<div class="panel"><div class="demo-top"><div class="mk-chips" role="group" aria-label="${tr("Periodo")}">${Object.keys(rangos).map(k => B("rango", k, tr(k), "mk-chip", `aria-pressed="${s.rango === k}"`)).join("")}</div></div>
+      <div class="kpis">${d.k.map(k => `<div class="fig"><span>${tr(k[0])}</span><b>${tr(k[1])}</b><small class="${k[3] ? "txt-ok" : "txt-bad"}">${k[3] ? "✓" : "!"} ${k[2]} <i>vs. ${tr(d.prev)}</i></small></div>`).join("")}</div>
+      <div class="charts"><div class="chart"><h4>${tr(tb)}</h4>${bars(b, { unit, label: tr(tb) })}</div>
+      <div class="chart"><h4>${tr(tl)}</h4>${line(l, { unit: "%", label: tr(tl) })}</div>
+      <div class="chart"><h4>${tr(td)}</h4>${donut(dn, { label: tr(td) })}</div></div>
+      <div class="charts one"><div class="chart"><h4>${tr(ta)}<small>${tr("Meta")}: ${meta}%</small></h4>${d.a.map(x => hbar(`${tr(x[0])} <span class="${x[1] >= meta ? "txt-ok" : "txt-bad"}">${tr(x[1] >= meta ? "✓ cumple" : "✗ bajo meta")}</span>`, x[1], 100, "", "%")).join("")}</div></div>
+      ${tabla([tr(d.t), tr("Valor"), tr("Avance")], b.map((x, i) => [x.l, fmt(x.v) + unit, l[i].v + "%"]))}
+      <p class="mk-note">${tr("Datos de ejemplo, no son cifras reales.")}</p></div>`;
   },
   on: (s, a, v) => { if (a === "rango") { s.rango = v; s.vis[v] = 1; } },
-  guia: s => { const o = Object.keys(rangos).find(k => !s.vis[k] && k !== s.rango && k !== Object.keys(rangos)[0]); return s.vis[Object.keys(rangos)[1]] ? { t: "Listo: indicadores, gráficas y tabla se recalculan con el periodo.", fin: 1 } : { t: "Arriba están los indicadores clave (KPIs) con su cambio contra el periodo anterior. Cambia el periodo a Mes.", sel: `[data-v='${Object.keys(rangos)[1]}']` }; }
+  guia: s => { const k = Object.keys(rangos)[1]; return s.vis[k] ? { t: tr("Listo: indicadores, gráficas y tabla se recalculan con el periodo."), fin: 1 } : { t: tr("Arriba están los indicadores clave con su cambio contra el periodo anterior. Cambia el periodo a") + " " + tr(k) + ".", sel: `[data-v='${k}']` }; }
 });
 
 Object.assign(DEMOS, {
-  "dash-operacion": tablero({ tb: "Toneladas movidas por día", tl: "Avance contra el plan", td: "Toneladas por frente", ta: "Disponibilidad de equipo", meta: 90, unit: "",
+  "dash-operacion": tablero({ tb: "Toneladas movidas", tl: "Avance contra el plan", td: "Toneladas por frente", ta: "Disponibilidad de equipo", meta: 90, unit: "",
     rangos: {
       Semana: { t: "Día", prev: "semana anterior", k: [["Toneladas movidas", "8,412", "+3.4%", 1], ["Disponibilidad de equipo", "91.3%", "+1.2 pts", 1], ["Asistencia del turno", "94.7%", "+0.8 pts", 1], ["Incidentes", "2", "+1", 0]], b: [["Lun", 1180], ["Mar", 1325], ["Mié", 1264], ["Jue", 1407], ["Vie", 1389], ["Sáb", 847]], l: [14, 30, 45, 62, 79, 89], d: [["Frente A", 3640], ["Frente B", 2985], ["Frente C", 1787]], a: [["Camiones", 93], ["Palas", 91], ["Perforadoras", 87], ["Equipo auxiliar", 95]] },
       Mes: { t: "Semana", prev: "mes anterior", k: [["Toneladas movidas", "34,906", "−1.9%", 0], ["Disponibilidad de equipo", "89.6%", "−0.7 pts", 0], ["Asistencia del turno", "95.1%", "+1.4 pts", 1], ["Incidentes", "7", "−3", 1]], b: [["S1", 8420], ["S2", 8913], ["S3", 8611], ["S4", 8962]], l: [24, 49, 73, 97], d: [["Frente A", 15210], ["Frente B", 12480], ["Frente C", 7216]], a: [["Camiones", 91], ["Palas", 90], ["Perforadoras", 84], ["Equipo auxiliar", 94]] }
     } }),
-  "dash-almacen": tablero({ tb: "Salidas de almacén por día", tl: "Nivel de servicio acumulado", td: "Inventario por categoría", ta: "Cumplimiento de surtido por área", meta: 95, unit: "",
+  "dash-almacen": tablero({ tb: "Salidas de almacén", tl: "Nivel de servicio acumulado", td: "Inventario por categoría", ta: "Cumplimiento de surtido por área", meta: 95, unit: "",
     rangos: {
       Semana: { t: "Día", prev: "semana anterior", k: [["Rotación de inventario", "3.8×", "+0.2", 1], ["Nivel de servicio", "96.4%", "+1.1 pts", 1], ["Artículos bajo mínimo", "17", "−4", 1], ["Valor de inventario", "$2.31 M", "+0.9%", 1]], b: [["Lun", 214], ["Mar", 257], ["Mié", 238], ["Jue", 281], ["Vie", 266], ["Sáb", 97]], l: [15, 31, 47, 65, 83, 92], d: [["Materia prima", 48], ["Refacciones", 27], ["Limpieza", 14], ["EPP", 11]], a: [["Comedor", 97], ["Hotelería", 96], ["Mantenimiento", 93], ["RH", 98]] },
       Mes: { t: "Semana", prev: "mes anterior", k: [["Rotación de inventario", "3.6×", "−0.1", 0], ["Nivel de servicio", "95.2%", "−0.6 pts", 0], ["Artículos bajo mínimo", "21", "+3", 0], ["Valor de inventario", "$2.27 M", "−1.4%", 1]], b: [["S1", 1053], ["S2", 1118], ["S3", 987], ["S4", 1141]], l: [22, 47, 70, 94], d: [["Materia prima", 51], ["Refacciones", 24], ["Limpieza", 15], ["EPP", 10]], a: [["Comedor", 96], ["Hotelería", 95], ["Mantenimiento", 91], ["RH", 97]] }
@@ -462,12 +464,12 @@ Object.assign(DEMOS, {
       Mes: { t: "Semana", prev: "mes anterior", k: [["Facturación", "$4.87 M", "+6.2%", 1], ["Costo de materiales", "$1.64 M", "+2.9%", 0], ["Margen", "31.4%", "+1.3 pts", 1], ["Cuentas por cobrar", "$1.12 M", "−8.5%", 1]], b: [["S1", 1120], ["S2", 1243], ["S3", 1189], ["S4", 1318]], l: [23, 48, 74, 98], d: [["Materiales", 1640], ["Nómina", 1380], ["Servicios", 612], ["Otros", 277]], a: [["Cliente A", 104], ["Cliente B", 101], ["Cliente C", 96], ["Cliente D", 108]] },
       Trimestre: { t: "Mes", prev: "trimestre anterior", k: [["Facturación", "$14.2 M", "+4.1%", 1], ["Costo de materiales", "$4.93 M", "+3.7%", 0], ["Margen", "30.8%", "+0.6 pts", 1], ["Cuentas por cobrar", "$1.31 M", "+5.2%", 0]], b: [["Sep", 4510], ["Oct", 4783], ["Nov", 4907]], l: [31, 66, 98], d: [["Materiales", 4930], ["Nómina", 4115], ["Servicios", 1840], ["Otros", 905]], a: [["Cliente A", 102], ["Cliente B", 99], ["Cliente C", 97], ["Cliente D", 106]] }
     } }),
-  "dash-hoteleria": tablero({ tb: "Habitaciones limpiadas por día", tl: "Ocupación acumulada", td: "Estado de las habitaciones", ta: "Cumplimiento del checklist por turno", meta: 95, unit: "",
+  "dash-hoteleria": tablero({ tb: "Habitaciones limpiadas", tl: "Ocupación acumulada", td: "Estado de las habitaciones", ta: "Cumplimiento del checklist por turno", meta: 95, unit: "",
     rangos: {
       Semana: { t: "Día", prev: "semana anterior", k: [["Ocupación", "88.3%", "+2.1 pts", 1], ["Habitaciones limpias", "2,731", "+4.6%", 1], ["Tiempo de limpieza", "24 min", "−2 min", 1], ["Satisfacción", "4.6 de 5", "+0.1", 1]], b: [["Lun", 412], ["Mar", 438], ["Mié", 421], ["Jue", 455], ["Vie", 467], ["Sáb", 538]], l: [15, 31, 46, 63, 80, 100], d: [["Limpias", 1840], ["En limpieza", 312], ["Ocupadas", 2205], ["Mantenimiento", 43]], a: [["Turno A", 97], ["Turno B", 95], ["Turno C", 92]] },
       Mes: { t: "Semana", prev: "mes anterior", k: [["Ocupación", "86.9%", "−0.8 pts", 0], ["Habitaciones limpias", "11,284", "+1.7%", 1], ["Tiempo de limpieza", "25 min", "+1 min", 0], ["Satisfacción", "4.5 de 5", "−0.1", 0]], b: [["S1", 2710], ["S2", 2864], ["S3", 2793], ["S4", 2917]], l: [24, 49, 74, 99], d: [["Limpias", 7120], ["En limpieza", 1304], ["Ocupadas", 9380], ["Mantenimiento", 186]], a: [["Turno A", 96], ["Turno B", 94], ["Turno C", 91]] }
     } }),
-  "dash-gerencia": tablero({ tb: "Servicios atendidos por mes", tl: "Cumplimiento general de metas", td: "Plantilla por área", ta: "Cumplimiento de metas por área", meta: 95, unit: "",
+  "dash-gerencia": tablero({ tb: "Servicios atendidos", tl: "Cumplimiento general de metas", td: "Plantilla por área", ta: "Cumplimiento de metas por área", meta: 95, unit: "",
     rangos: {
       Mes: { t: "Semana", prev: "mes anterior", k: [["Cumplimiento general", "94.6%", "+1.0 pts", 1], ["Asistencia", "95.1%", "+1.4 pts", 1], ["Rotación mensual", "4.2%", "−0.5 pts", 1], ["Margen", "31.4%", "+1.3 pts", 1]], b: [["S1", 1840], ["S2", 1962], ["S3", 1907], ["S4", 2031]], l: [24, 49, 74, 98], d: [["Hotelería", 412], ["Operación", 536], ["Almacén", 148], ["Comedor", 187], ["Administración", 96]], a: [["Hotelería", 96], ["Operación", 93], ["Almacén", 95], ["Comedor", 97], ["RH", 92]] },
       Trimestre: { t: "Mes", prev: "trimestre anterior", k: [["Cumplimiento general", "93.8%", "−0.4 pts", 0], ["Asistencia", "94.3%", "+0.9 pts", 1], ["Rotación mensual", "4.7%", "+0.3 pts", 0], ["Margen", "30.8%", "+0.6 pts", 1]], b: [["Sep", 7410], ["Oct", 7733], ["Nov", 7912]], l: [32, 66, 99], d: [["Hotelería", 408], ["Operación", 521], ["Almacén", 151], ["Comedor", 184], ["Administración", 94]], a: [["Hotelería", 95], ["Operación", 92], ["Almacén", 94], ["Comedor", 96], ["RH", 91]] }
