@@ -1,0 +1,99 @@
+/* Sistema visual (fase 2). Se carga al final y manda sobre styles.css y sitio.css.
+   Reglas: una sola fuente, escala de tipos de Tailwind, fondos planos, curva de movimiento única, lema con palabras que se activan. */
+
+:root{
+  --f:"Manrope","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Geist Mono",Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  /* modo claro: banda plana clara para que el título negro→gris sea legible */
+  --band:#EDF5F0; --band-2:#FFFFFF; --band-ink:#000000; --band-muted:#4A5A53; --band-line:rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --band:#000000; --band-2:#272727; --band-ink:#FFFFFF; --band-muted:#9B9B9B; --band-line:rgba(255,255,255,.12);
+  --bg:#181818; --card:#1F1F1F; --line:#313131; --chip:#272727; --accent-soft:#272727; --mk-bg:#131209; --dev-frame:#000000; --code-bg:#131209;
+  --warn-soft:#272727; --sp-soft:#272727; --blob-soft:#272727;
+  --g5:#313131; --g6:#272727}}
+:root[data-theme="dark"]{
+  --band:#000000; --band-2:#272727; --band-ink:#FFFFFF; --band-muted:#9B9B9B; --band-line:rgba(255,255,255,.12);
+  --bg:#181818; --card:#1F1F1F; --line:#313131; --chip:#272727; --accent-soft:#272727; --mk-bg:#131209; --dev-frame:#000000; --code-bg:#131209;
+  --warn-soft:#272727; --sp-soft:#272727; --blob-soft:#272727;
+  --g5:#313131; --g6:#272727}
+
+/* ── estilos de texto con nombre (Tailwind: tamaño / interlineado) ── */
+.heading-1{font:600 60px/60px var(--f)} .heading-2{font:600 48px/48px var(--f)} .heading-3{font:600 36px/40px var(--f)}
+.heading-4{font:600 30px/36px var(--f)} .heading-5{font:600 24px/32px var(--f)} .heading-6{font:600 20px/28px var(--f)}
+.title-1{font:500 20px/28px var(--f)} .title-2{font:500 18px/28px var(--f)} .title-3{font:500 16px/24px var(--f)} .title-4{font:500 14px/20px var(--f)}
+.body-3{font:400 16px/24px var(--f)} .body-6{font:400 14px/20px var(--f)}
+.button-md{font:600 16px/24px var(--f)} .button-lg{font:600 18px/28px var(--f)} .button-sm{font:600 14px/20px var(--f)}
+.caption-3{font:600 12px/16px var(--f)} .caption-4{font:500 12px/16px var(--f)}
+
+body{font:400 16px/24px var(--f);hyphens:none}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+p,li{text-wrap:pretty}
+.hello h1{font:600 36px/40px var(--f);letter-spacing:0}
+.hello .sub{font:400 16px/24px var(--f)}
+.greet,.label{font:600 12px/16px var(--f)}
+.sec h2{font:600 24px/32px var(--f)}
+.card h3,.card-title h3{font:500 20px/28px var(--f)}
+.appcard b{font:500 16px/24px var(--f)}
+.btn{font:600 16px/24px var(--f);padding:8px 12px}
+.btn-lg{font:600 18px/28px var(--f);padding:12px 24px}
+.chip,.chips-s a,.chips-s button{font:500 14px/20px var(--f)}
+small,.muted-p{font:400 14px/20px var(--f)}
+.muted-p{margin:0 0 8px;color:var(--muted)}
+.legend li{display:block}
+.legend li b{display:block;margin:0;font:500 16px/24px var(--f)}
+.legend li span{display:block;color:var(--muted);font:400 14px/20px var(--f)}
+@media (min-width:768px){
+  .hello h1{font:600 60px/60px var(--f)}
+  .sec h2{font:600 36px/40px var(--f)}
+}
+
+/* ── hero ── */
+.band{background:var(--band);background-image:none;color:var(--band-ink)}
+.band::before,.band::after{display:none}
+.band .wrap{padding-block:80px 96px}
+.hello h1{max-width:680px;background:linear-gradient(90deg,#000000,#666666);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+:root[data-theme="dark"] .hello h1{background-image:linear-gradient(90deg,#FFFFFF,#9B9B9B)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hello h1{background-image:linear-gradient(90deg,#FFFFFF,#9B9B9B)}}
+.hello .sub{max-width:680px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.hero-cta:empty{display:none}
+.hero-cta .proof{flex-basis:100%;max-width:680px;margin:0;color:var(--band-muted);font:400 14px/20px var(--f)}
+.btn-lg svg.i{width:20px;height:20px}
+.band .btn.ghost{color:var(--band-ink);border-color:var(--band-line);background:transparent}
+
+/* ── barra flotante, translúcida y centrada ── */
+.navpills{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:40;margin:0;padding:4px;max-width:calc(100vw - 32px);
+  background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.navpills a{color:var(--muted);padding:8px 12px;font:600 14px/20px var(--f);transition:color .3s var(--ease)}
+.navpills a:hover,.navpills a[aria-current="page"]{color:var(--ink)}
+.nav-ind{background:var(--chip);border:0;top:4px;bottom:4px;transition:left .5s var(--ease),width .5s var(--ease),opacity .3s var(--ease)}
+.topbar{padding-top:32px}
+.seg-row{display:flex;gap:8px;align-items:center}
+.seg button{font:600 12px/16px var(--f)}
+
+/* ── lema: palabra por palabra ── */
+.tagline{padding-block:96px;max-width:680px}
+.tag-text{margin:0;font:600 30px/36px var(--f);text-wrap:balance}
+@media (min-width:768px){.tag-text{font:600 36px/40px var(--f)}}
+.tag-text .w{opacity:.3;transition:opacity .7s var(--ease);transition-delay:calc(var(--k,0)*60ms)}
+.tag-text .w.on{opacity:1}
+
+/* ── fondos planos, bordes completos ── */
+.mk-photo.has,.mk-thumbs .t{background:var(--accent-soft)}
+.mk-row.stripe{border:1px solid var(--sc,var(--g3))}
+.room.A{border:1px solid var(--s1)}.room.B{border:1px solid var(--s2)}
+
+/* ── movimiento: solo transform y opacidad, curva base ── */
+.rv{transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{transform:none}
+.btn,.chip,.mk-btn,.card{transition-timing-function:var(--ease)}
+.btn:active,.chip:active,.mk-btn:active,.chips-s button:active,.chips-s a:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv{transform:none}
+  .tag-text .w{opacity:1}
+}
+.band .btn:not(.ghost){background:var(--accent);border-color:var(--accent);color:var(--pos-ink)}

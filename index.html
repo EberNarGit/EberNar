@@ -11,12 +11,14 @@
 <meta property="og:title" content="EberNar · Sistemas y Transformación Digital">
 <meta property="og:description" content="El antes manual y el después digital de cada proyecto: Power Platform, Power BI, SharePoint y dashboards con código propio.">
 <meta name="theme-color" content="#0E4A3D">
+<meta property="og:image" content="favicon.svg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/sitio.css">
+<link rel="stylesheet" href="assets/diseno.css">
 <script>try{var t=localStorage.getItem("ebr-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -28,10 +30,17 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22 14 6h8l-8 16z" fill="currentColor" opacity=".55"/><path d="M12 26l8-16h8l-8 16z" fill="currentColor"/></svg>
         EberNar
       </a>
+      <div class="seg-row">
+      <div class="seg" id="segLang" data-pos="0" role="group" aria-label="Idioma">
+        <span class="thumb"></span>
+        <button type="button" data-v="es" lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-v="en" lang="en" aria-pressed="false">EN</button>
+      </div>
       <div class="seg" id="segTheme" data-pos="0" role="group" aria-label="Tema">
         <span class="thumb"></span>
         <button type="button" data-v="light" aria-pressed="true">Claro</button>
         <button type="button" data-v="dark" aria-pressed="false">Oscuro</button>
+      </div>
       </div>
     </div>
     <nav class="navpills" id="nav" aria-label="Secciones"></nav>
@@ -40,6 +49,7 @@
         <p class="greet" id="greet">Hola, soy</p>
         <h1 id="vTitle" tabindex="-1">EberNar</h1>
         <p class="sub" id="vSub">Coordinador de Sistemas y Transformación Digital.</p>
+        <div class="hero-cta" id="heroCta"></div>
       </div>
       <div class="controls">
         <label class="search">
@@ -62,13 +72,14 @@
 
 <footer class="pie">
   <div class="wrap">
-    <span>EberNar · Coordinador de Sistemas y Transformación Digital</span>
+    <span id="foot">EberNar · Coordinador de Sistemas y Transformación Digital</span>
     <span><a href="mailto:eberconv@gmail.com">eberconv@gmail.com</a> · <a href="https://wa.me/528443600994" target="_blank" rel="noopener">WhatsApp 844 360 0994</a></span>
   </div>
 </footer>
 
 <script src="assets/proyectos.js"></script>
 <script src="assets/demos.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
