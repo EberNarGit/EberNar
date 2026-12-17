@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario de adviento gatuno</title>
+<meta name="claude:search" content="Calendario de adviento navideño con doce puertitas numeradas. Al tocar cada puerta se abre y aparece un gatito ilustrado de un color o pelaje distinto, como negro, siamés, calicó o cárey, con un mensaje cariñoso. Fondo verde pino nocturno con nieve cayendo y puertas rojas y crema como regalos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2a22;--bg2:#123a2f;--ink:#fdf6ea;--red:#c8323a;--red2:#9e1f2a;--cream:#f6e7cf;--gold:#f2c14e;--muted:#bcd3c8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Mountains of Christmas",Georgia,serif;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 48px}
+header{text-align:center;margin-bottom:22px}
+header h1{font-size:clamp(38px,9vw,60px);color:var(--cream);text-shadow:0 3px 0 var(--red2)}
+header p{margin:8px auto 0;color:var(--muted);max-width:30em}
+.lights{display:flex;justify-content:center;gap:14px;margin:14px 0 0}
+.lights i{width:10px;height:14px;border-radius:50% 50% 45% 45%;display:block;animation:blink 1.6s infinite}
+.lights i:nth-child(3n){background:var(--gold)}.lights i:nth-child(3n+1){background:#ff5c6a;animation-delay:.5s}.lights i:nth-child(3n+2){background:#7fe0a8;animation-delay:1s}
+@keyframes blink{50%{opacity:.35}}
+</style>
+<canvas id="snow"></canvas>
+<main>
+<header>
+  <h1>Calendario gatuno</h1>
+  <p>Doce puertitas, doce michis. Toca una para abrirla y conocer a quien se esconde detrás.</p>
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<style>
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:900px}
+@media(min-width:620px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+.cell{position:relative;aspect-ratio:3/4;border-radius:14px;background:#08201a;box-shadow:inset 0 4px 12px #0008;overflow:visible}
+.cell .inside{position:absolute;inset:0;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a5a4b,#0b241d)}
+.cell .inside svg{width:88%;height:auto}
+.door{position:absolute;inset:0;border:0;border-radius:14px;padding:0;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;transform-style:preserve-3d;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 0 #0005,0 10px 24px #0006}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.door.r{background:linear-gradient(160deg,#dc4048,var(--red) 55%,var(--red2))}
+.door.c{background:linear-gradient(160deg,#fff6e6,var(--cream) 55%,#e4ccaa);color:var(--red2)}
+.door::before,.door::after{content:"";position:absolute;background:var(--gold);opacity:.9}
+.door::before{left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%)}
+.door::after{top:50%;left:0;right:0;height:10px;transform:translateY(-50%)}
+.door.c::before,.door.c::after{background:#2f8a5f}
+.door b{position:relative;z-index:1;font-family:"Mountains of Christmas",serif;font-size:clamp(34px,9vw,48px);width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:inherit;box-shadow:0 0 0 4px var(--gold)}
+.door.c b{box-shadow:0 0 0 4px #2f8a5f}
+.door .knob{position:absolute;right:9px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 1px 2px #0006;z-index:2}
+.cell.open .door{transform:rotateY(-104deg);box-shadow:none;pointer-events:none}
+.cell.open .reopen{position:absolute;inset:0;background:none;border:0;border-radius:14px}
+.cell .tag{position:absolute;left:6px;top:6px;font-weight:800;font-size:13px;background:#0008;padding:1px 8px;border-radius:99px}
+.door:hover{box-shadow:0 8px 0 #0005,0 14px 28px #0008}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--muted);font-size:14px;gap:12px;flex-wrap:wrap}
+.foot button{background:none;border:1px solid #fff3;color:var(--muted);border-radius:99px;padding:10px 16px;min-height:44px}
+</style>
+<section id="grid" aria-label="Puertas del calendario"></section>
+<div class="foot"><span id="count"></span><button id="reset" type="button">Cerrar todas las puertas</button></div>
+</main>
+
+<style>
+#modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#031410cc;backdrop-filter:blur(4px)}
+#modal.show{display:grid}
+.card{position:relative;width:min(420px,100%);background:var(--cream);color:#3a1d1d;border-radius:22px;padding:22px 20px 20px;text-align:center;box-shadow:0 20px 60px #000a;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.card::before{content:"";position:absolute;inset:8px;border:2px dashed #c8323a55;border-radius:16px;pointer-events:none}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.card .day{font-weight:800;color:var(--red);font-size:14px}
+.card h2{font-size:clamp(32px,8vw,42px);color:var(--red2);margin:2px 0 6px}
+.card .stage{background:radial-gradient(circle at 50% 55%,#2f6e59,#123a2f);border-radius:16px;padding:10px 10px 0;margin:6px 0 12px;overflow:hidden}
+.card .stage svg{width:72%;max-width:250px;height:auto;display:block;margin:0 auto;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.card p{margin:0 0 14px;font-size:17px}
+.card .close{background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-weight:800;min-height:44px}
+.card .close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.blink{animation:wink 4s infinite;transform-origin:center}
+@keyframes wink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tailw{animation:wag 2s ease-in-out infinite;transform-origin:140px 195px}
+@keyframes wag{50%{transform:rotate(8deg)}}
+</style>
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="card">
+    <div class="day" id="mDay"></div>
+    <h2 id="mName"></h2>
+    <div class="stage" id="mCat"></div>
+    <p id="mMsg"></p>
+    <button class="close" id="mClose" type="button">Cerrar</button>
+  </div>
+</div>
+
+<script>
+{
+// ---------- Gatos ----------
+const stripes = c => `<g stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none">
+  <path d="M100 46v20M87 49l4 15M113 49l-4 15M54 88h14M55 99h12M146 88h-14M145 99h-12"/>
+  <path d="M47 145q16 6 22-2M45 163q18 6 24-2M48 181q16 6 21-2M153 145q-16 6-22-2M155 163q-18 6-24-2M152 181q-16 6-21-2"/></g>`;
+
+const cats = [
+ {name:"Negro", base:"#2b2b33", line:"#1a1a20", eyes:["#f2c94c","#f2c94c"], nose:"#7a5562", inner:"#5a3e4a",
+  msg:"Misterioso, elegante y con ojos de luna llena. Trae suerte… y te trae a ti en sus pensamientos."},
+ {name:"Vaca", base:"#fbfaf7", line:"#d9d2c7", eyes:["#8bc77a","#8bc77a"], tail:"#26262c",
+  over:`<g fill="#26262c"><ellipse cx="68" cy="70" rx="32" ry="26"/><ellipse cx="140" cy="168" rx="30" ry="24"/><ellipse cx="62" cy="186" rx="18" ry="13"/><ellipse cx="100" cy="113" rx="9" ry="4"/></g>`,
+  msg:"Muuu… digo, miau. Con su manchita en el lugar más chistoso de todos."},
+ {name:"Siamés", base:"#f4e8d3", line:"#d8c4a3", eyes:["#5aa9e6","#5aa9e6"], tail:"#4a3426", inner:"#7a5a48",
+  over:`<defs><radialGradient id="sm"><stop offset="0" stop-color="#4a3426"/><stop offset=".55" stop-color="#4a3426" stop-opacity=".85"/><stop offset="1" stop-color="#4a3426" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="100" cy="102" r="36" fill="url(#sm)"/><rect x="40" y="10" width="120" height="44" fill="#4a3426"/><rect x="60" y="196" width="80" height="30" fill="#4a3426"/>`,
+  msg:"Ojos azul cielo y carita de chocolate. Platicador y celoso: quiere tus mimos solo para él."},
+ {name:"Amarilloso", base:"#f2a541", line:"#c97a22", eyes:["#9ccc65","#9ccc65"], over:stripes("#d47f22"),
+  msg:"Naranja como una tarde de diciembre. Come de más, duerme de más y te quiere de más."},
+ {name:"Gris rata", base:"#8f9ba7", line:"#6b7782", eyes:["#e8b53e","#e8b53e"],
+  msg:"Gris parejito, suavecito como cobija recién lavada. Perfecto para acurrucarse."},
+ {name:"Gris común atigrado", base:"#a2a6aa", line:"#6d7277", eyes:["#c5d86d","#c5d86d"], over:stripes("#5c6166")+`<ellipse cx="100" cy="118" rx="18" ry="12" fill="#e9e6df"/>`,
+  msg:"El clásico de clásicos, con su M en la frente. Común solo de nombre: es único."},
+ {name:"Blanco", base:"#fdfdfb", line:"#dcd6cf", eyes:["#6ec6ff","#6ec6ff"],
+  msg:"Blanco como la primera nevada. Tranquilo, limpio y un poquito dramático."},
+ {name:"Calicó", base:"#fbf8f2", line:"#d9cfc2", eyes:["#e0a83a","#e0a83a"],
+  over:`<g><ellipse cx="66" cy="66" rx="30" ry="24" fill="#e88f3a"/><ellipse cx="136" cy="64" rx="26" ry="22" fill="#2e2a2a"/><ellipse cx="58" cy="160" rx="22" ry="30" fill="#2e2a2a"/><ellipse cx="146" cy="170" rx="22" ry="26" fill="#e88f3a"/></g>`,
+  tail:"#e88f3a", msg:"Tres colores y mil personalidades. Casi siempre es niña, y casi siempre manda."},
+ {name:"Cárey", base:"#33241e", line:"#1f1512", eyes:["#e6b84a","#e6b84a"], tail:"#33241e",
+  over:`<g fill="#c4682a"><ellipse cx="70" cy="62" rx="20" ry="12" transform="rotate(-20 70 62)"/><ellipse cx="128" cy="96" rx="14" ry="9"/><ellipse cx="60" cy="150" rx="16" ry="22"/><ellipse cx="138" cy="176" rx="18" ry="12"/><ellipse cx="100" cy="132" rx="9" ry="6"/></g><g fill="#8a4a1e"><ellipse cx="120" cy="58" rx="12" ry="8"/><ellipse cx="84" cy="182" rx="14" ry="9"/><ellipse cx="150" cy="140" rx="9" ry="14"/></g>`,
+  msg:"Carey: carácter de tigre en abrigo de caramelo y chocolate. Tiene opiniones y las dice."},
+ {name:"Blanco con gris y heterocromia", base:"#fbfbf9", line:"#d6d3cf", eyes:["#5aa9e6","#f2b33d"], tail:"#8f969c",
+  over:`<g fill="#8f969c"><path d="M40 10h120v45q-20 10-40 0-20-14-40 0-20 10-40 0z"/><ellipse cx="135" cy="160" rx="28" ry="32"/></g>`,
+  msg:"Un ojito de cielo y otro de miel. Para que te vea dos veces más bonita."},
+ {name:"Café", base:"#8b5a3c", line:"#5e3b26", eyes:["#c9d35b","#c9d35b"], over:stripes("#6a4128"),
+  msg:"Color chocolate caliente. Tibio, dulce y perfecto para una noche fría."},
+ {name:"Sorpresa navideña", base:"#f1d7b0", line:"#c9a77a", eyes:["#7fb36a","#7fb36a"], hat:true,
+  msg:"¡Llegaste al final! Este michi trae gorrito porque viene a desearte la Navidad más bonita. Te quiero."}
+];
+
+function catSVG(c, i){
+  const id = "k"+i, t = c.tail || c.base, inner = c.inner || "#f2a7b4";
+  const eye = (x,col) => `<g class="blink" style="transform-origin:${x}px 88px"><ellipse cx="${x}" cy="88" rx="10" ry="12" fill="${col}"/><ellipse cx="${x}" cy="89" rx="3.4" ry="9" fill="#1b1414"/><circle cx="${x+3}" cy="83" r="2.8" fill="#fff"/></g>`;
+  const hat = c.hat ? `<path d="M56 56q40-38 90-4l-14 22q-30-14-60 0z" fill="#d0303a"/><path d="M146 52q22-12 30 18" stroke="#d0303a" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="178" cy="74" r="10" fill="#fff"/><rect x="52" y="58" width="96" height="16" rx="8" fill="#fff" transform="rotate(-6 100 66)"/>` : "";
+  return `<svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gato ${c.name}">
+  <defs><clipPath id="${id}"><circle cx="100" cy="90" r="48"/><ellipse cx="100" cy="162" rx="56" ry="56"/><polygon points="56,72 60,26 94,50"/><polygon points="144,72 140,26 106,50"/><ellipse cx="82" cy="212" rx="14" ry="9"/><ellipse cx="118" cy="212" rx="14" ry="9"/></clipPath></defs>
+  <path class="tailw" d="M140 196q46-4 38-62q-3-16 10-22" stroke="${c.line}" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path class="tailw" d="M140 196q46-4 38-62q-3-16 10-22" stroke="${t}" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <g fill="${c.base}" stroke="${c.line}" stroke-width="3">
+    <ellipse cx="100" cy="162" rx="56" ry="56"/>
+    <polygon points="56,72 60,26 94,50" stroke-linejoin="round"/><polygon points="144,72 140,26 106,50" stroke-linejoin="round"/>
+    <circle cx="100" cy="90" r="48"/>
+    <ellipse cx="82" cy="212" rx="14" ry="9"/><ellipse cx="118" cy="212" rx="14" ry="9"/>
+  </g>
+  <g clip-path="url(#${id})">${c.over||""}</g>
+  <polygon points="64,62 66,38 84,52" fill="${inner}"/><polygon points="136,62 134,38 116,52" fill="${inner}"/>
+  <circle cx="70" cy="106" r="7" fill="#ff8fa3" opacity=".35"/><circle cx="130" cy="106" r="7" fill="#ff8fa3" opacity=".35"/>
+  ${eye(82,c.eyes[0])}${eye(118,c.eyes[1])}
+  <path d="M94 101h12l-6 7z" fill="${c.nose||"#f08a9b"}"/>
+  <path d="M100 108q-5 8-12 4M100 108q5 8 12 4" stroke="#3a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g stroke="${c.base==="#2b2b33"||c.base==="#33241e"?"#bbb":"#4a3a3a"}" stroke-width="1.4" opacity=".7"><path d="M76 106l-28-4M76 110l-28 4M124 106l28-4M124 110l28 4"/></g>
+  <path d="M60 132q40 18 80 0" stroke="#c8323a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="144" r="7" fill="#f2c14e" stroke="#c49422" stroke-width="2"/>
+  ${hat}
+</svg>`;
+}
+
+// ---------- Calendario ----------
+const order = [7,2,10,5,12,1,9,4,11,3,8,6]; // puertas revueltas como un calendario real
+const KEY = "adviento-gatos-v1";
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch(e) {} };
+
+const grid = document.getElementById("grid");
+grid.innerHTML = order.map((d,k) => {
+  const c = cats[d-1];
+  return `<div class="cell${opened.includes(d)?" open":""}" data-d="${d}">
+    <div class="inside">${catSVG(c,"g"+d)}<span class="tag">${d}</span></div>
+    <button class="reopen" type="button" aria-label="Ver otra vez al gato del día ${d}"></button>
+    <button class="door ${k%2?"c":"r"}" type="button" aria-label="Abrir puerta ${d}"><b>${d}</b><span class="knob"></span></button>
+  </div>`;
+}).join("");
+
+const count = document.getElementById("count");
+const upd = () => count.textContent = opened.length === 12 ? "¡Abriste las 12 puertas! 🎄" : `${opened.length} de 12 puertas abiertas`;
+upd();
+
+const modal = document.getElementById("modal");
+function show(d){
+  const c = cats[d-1];
+  document.getElementById("mDay").textContent = "Puerta " + d;
+  document.getElementById("mName").textContent = c.name;
+  document.getElementById("mCat").innerHTML = catSVG(c,"m"+d);
+  document.getElementById("mMsg").textContent = c.msg;
+  modal.classList.add("show");
+  document.getElementById("mClose").focus();
+}
+const hide = () => modal.classList.remove("show");
+document.getElementById("mClose").addEventListener("click", hide);
+modal.addEventListener("click", e => { if (e.target === modal) hide(); });
+addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+
+grid.addEventListener("click", e => {
+  const cell = e.target.closest(".cell"); if (!cell) return;
+  const d = +cell.dataset.d;
+  if (e.target.closest(".door")) {
+    cell.classList.add("open");
+    if (!opened.includes(d)) { opened.push(d); save(); upd(); }
+    setTimeout(() => show(d), 650);
+  } else if (e.target.closest(".reopen")) show(d);
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  opened = []; save(); upd();
+  grid.querySelectorAll(".cell").forEach(c => c.classList.remove("open"));
+});
+
+// ---------- Nieve ----------
+const cv = document.getElementById("snow"), cx = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let flakes = [];
+function size(){ cv.width = innerWidth; cv.height = innerHeight;
+  flakes = Array.from({length: Math.min(120, Math.round(innerWidth/8))}, () => ({x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*2.4+.8, s:Math.random()*.7+.3, w:Math.random()*6.28})); }
+function snow(){
+  cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle = "rgba(255,255,255,.8)";
+  for (const f of flakes){ f.y += f.s; f.w += .02; f.x += Math.sin(f.w)*.4;
+    if (f.y > cv.height) { f.y = -5; f.x = Math.random()*cv.width; }
+    cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.28); cx.fill(); }
+  if (!still) requestAnimationFrame(snow);
+}
+addEventListener("resize", size); size(); snow();
+}
+</script>
+</body>
+</html>
