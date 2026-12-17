@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calendario de adviento gatuno</title>
-<meta name="claude:search" content="Calendario de adviento navideño con doce puertitas numeradas. Al tocar cada puerta se abre y aparece un gatito ilustrado de un color o pelaje distinto, como negro, siamés, calicó o cárey, con un mensaje cariñoso. Fondo verde pino nocturno con nieve cayendo y puertas rojas y crema como regalos.">
+<meta name="claude:search" content="Calendario de adviento navideño con quince puertitas numeradas. Al tocar cada puerta se abre y aparece un gato ilustrado de una raza especial, como azul ruso, bengalí, sphynx, lykoi o van turco, con la cola parada, un dato curioso y un mensaje cariñoso. Fondo verde pino nocturno con nieve cayendo y puertas rojas y crema como regalos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d2a22;--bg2:#123a2f;--ink:#fdf6ea;--red:#c8323a;--red2:#9e1f2a;--cream:#f6e7cf;--gold:#f2c14e;--muted:#bcd3c8}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2{font-family:"Mountains of Christmas",Georgia,serif;margin:0;line-height:1.05}
 button{font:inherit;cursor:pointer}
@@ -20,10 +19,10 @@ button{font:inherit;cursor:pointer}
 <body>
 <style>
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
-main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 48px}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:28px 16px 48px}
 header{text-align:center;margin-bottom:22px}
 header h1{font-size:clamp(38px,9vw,60px);color:var(--cream);text-shadow:0 3px 0 var(--red2)}
-header p{margin:8px auto 0;color:var(--muted);max-width:30em}
+header p{margin:8px auto 0;color:var(--muted);max-width:32em}
 .lights{display:flex;justify-content:center;gap:14px;margin:14px 0 0}
 .lights i{width:10px;height:14px;border-radius:50% 50% 45% 45%;display:block;animation:blink 1.6s infinite}
 .lights i:nth-child(3n){background:var(--gold)}.lights i:nth-child(3n+1){background:#ff5c6a;animation-delay:.5s}.lights i:nth-child(3n+2){background:#7fe0a8;animation-delay:1s}
@@ -33,17 +32,17 @@ header p{margin:8px auto 0;color:var(--muted);max-width:30em}
 <main>
 <header>
   <h1>Calendario gatuno</h1>
-  <p>Doce puertitas, doce michis. Toca una para abrirla y conocer a quien se esconde detrás.</p>
+  <p>Quince puertitas, quince michis de razas especiales. Toca una para abrirla y conocer a quien se esconde detrás.</p>
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </header>
 
 <style>
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:900px}
-@media(min-width:620px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-.cell{position:relative;aspect-ratio:3/4;border-radius:14px;background:#08201a;box-shadow:inset 0 4px 12px #0008;overflow:visible}
+@media(min-width:640px){#grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.cell{position:relative;aspect-ratio:3/4;border-radius:14px;background:#08201a;box-shadow:inset 0 4px 12px #0008}
 .cell .inside{position:absolute;inset:0;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a5a4b,#0b241d)}
-.cell .inside svg{width:88%;height:auto}
-.door{position:absolute;inset:0;border:0;border-radius:14px;padding:0;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;transform-style:preserve-3d;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 0 #0005,0 10px 24px #0006}
+.cell .inside svg{width:92%;height:auto}
+.door{position:absolute;inset:0;border:0;border-radius:14px;padding:0;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 0 #0005,0 10px 24px #0006}
 .door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .door.r{background:linear-gradient(160deg,#dc4048,var(--red) 55%,var(--red2))}
 .door.c{background:linear-gradient(160deg,#fff6e6,var(--cream) 55%,#e4ccaa);color:var(--red2)}
@@ -51,11 +50,11 @@ header p{margin:8px auto 0;color:var(--muted);max-width:30em}
 .door::before{left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%)}
 .door::after{top:50%;left:0;right:0;height:10px;transform:translateY(-50%)}
 .door.c::before,.door.c::after{background:#2f8a5f}
-.door b{position:relative;z-index:1;font-family:"Mountains of Christmas",serif;font-size:clamp(34px,9vw,48px);width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:inherit;box-shadow:0 0 0 4px var(--gold)}
+.door b{position:relative;z-index:1;font-family:"Mountains of Christmas",serif;font-size:clamp(30px,7vw,44px);width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:inherit;box-shadow:0 0 0 4px var(--gold)}
 .door.c b{box-shadow:0 0 0 4px #2f8a5f}
 .door .knob{position:absolute;right:9px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 1px 2px #0006;z-index:2}
 .cell.open .door{transform:rotateY(-104deg);box-shadow:none;pointer-events:none}
-.cell.open .reopen{position:absolute;inset:0;background:none;border:0;border-radius:14px}
+.cell .reopen{position:absolute;inset:0;background:none;border:0;border-radius:14px}
 .cell .tag{position:absolute;left:6px;top:6px;font-weight:800;font-size:13px;background:#0008;padding:1px 8px;border-radius:99px}
 .door:hover{box-shadow:0 8px 0 #0005,0 14px 28px #0008}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--muted);font-size:14px;gap:12px;flex-wrap:wrap}
@@ -66,119 +65,165 @@ header p{margin:8px auto 0;color:var(--muted);max-width:30em}
 </main>
 
 <style>
-#modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#031410cc;backdrop-filter:blur(4px)}
+#modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:16px;background:#031410cc;backdrop-filter:blur(4px);overflow-y:auto}
 #modal.show{display:grid}
-.card{position:relative;width:min(420px,100%);background:var(--cream);color:#3a1d1d;border-radius:22px;padding:22px 20px 20px;text-align:center;box-shadow:0 20px 60px #000a;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.card{position:relative;width:min(420px,100%);background:var(--cream);color:#3a1d1d;border-radius:22px;padding:20px 20px 18px;text-align:center;box-shadow:0 20px 60px #000a;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .card::before{content:"";position:absolute;inset:8px;border:2px dashed #c8323a55;border-radius:16px;pointer-events:none}
 @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
 .card .day{font-weight:800;color:var(--red);font-size:14px}
 .card h2{font-size:clamp(32px,8vw,42px);color:var(--red2);margin:2px 0 6px}
-.card .stage{background:radial-gradient(circle at 50% 55%,#2f6e59,#123a2f);border-radius:16px;padding:10px 10px 0;margin:6px 0 12px;overflow:hidden}
-.card .stage svg{width:72%;max-width:250px;height:auto;display:block;margin:0 auto;animation:bob 2.6s ease-in-out infinite}
+.card .stage{background:radial-gradient(circle at 50% 55%,#2f6e59,#123a2f);border-radius:16px;padding:8px 10px 0;margin:6px 0 12px;overflow:hidden}
+.card .stage svg{width:70%;max-width:240px;height:auto;display:block;margin:0 auto;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.card p{margin:0 0 14px;font-size:17px}
+.card .fact{margin:0 0 8px;font-size:15px;color:#6b3b2f;background:#fff8ec;border-radius:12px;padding:8px 12px}
+.card .msg{margin:0 0 14px;font-size:17px}
 .card .close{background:var(--red);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-weight:800;min-height:44px}
 .card .close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.blink{animation:wink 4s infinite;transform-origin:center}
+.blink{animation:wink 4s infinite}
 @keyframes wink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.tailw{animation:wag 2s ease-in-out infinite;transform-origin:140px 195px}
-@keyframes wag{50%{transform:rotate(8deg)}}
+.tailw{animation:wag 2.2s ease-in-out infinite;transform-origin:140px 200px}
+@keyframes wag{50%{transform:rotate(-7deg)}}
 </style>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="card">
     <div class="day" id="mDay"></div>
     <h2 id="mName"></h2>
     <div class="stage" id="mCat"></div>
-    <p id="mMsg"></p>
+    <p class="fact" id="mFact"></p>
+    <p class="msg" id="mMsg"></p>
     <button class="close" id="mClose" type="button">Cerrar</button>
   </div>
 </div>
 
 <script>
 {
-// ---------- Gatos ----------
-const stripes = c => `<g stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none">
+// ---------- Patrones ----------
+const stripes = (c,w=5) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">
   <path d="M100 46v20M87 49l4 15M113 49l-4 15M54 88h14M55 99h12M146 88h-14M145 99h-12"/>
   <path d="M47 145q16 6 22-2M45 163q18 6 24-2M48 181q16 6 21-2M153 145q-16 6-22-2M155 163q-18 6-24-2M152 181q-16 6-21-2"/></g>`;
+const SP = [[70,58],[130,58],[60,76],[140,76],[100,50],[56,140],[144,140],[72,158],[128,158],[52,176],[148,178],[82,186],[118,186],[100,168],[64,200],[136,200],[86,144],[114,144],[100,196]];
+const spots = (c, ring) => SP.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${6+i%3}" ry="${4+i%2}" fill="${c}" ${ring?`stroke="${ring}" stroke-width="3"`:""} transform="rotate(${i*23%60-30} ${x} ${y})"/>`).join("");
+const dots = (c, n=140, r=1.3) => { let s="", x=17; for(let i=0;i<n;i++){ x=(x*73+41)%997; const px=40+x%120, py=30+(x*7)%190; s+=`<circle cx="${px}" cy="${py}" r="${r}" fill="${c}"/>`; } return s; };
+const muzzle = c => `<ellipse cx="100" cy="114" rx="20" ry="13" fill="${c}"/><ellipse cx="100" cy="150" rx="22" ry="26" fill="${c}"/>`;
 
+// ---------- Razas ----------
 const cats = [
- {name:"Negro", base:"#2b2b33", line:"#1a1a20", eyes:["#f2c94c","#f2c94c"], nose:"#7a5562", inner:"#5a3e4a",
-  msg:"Misterioso, elegante y con ojos de luna llena. Trae suerte… y te trae a ti en sus pensamientos."},
- {name:"Vaca", base:"#fbfaf7", line:"#d9d2c7", eyes:["#8bc77a","#8bc77a"], tail:"#26262c",
-  over:`<g fill="#26262c"><ellipse cx="68" cy="70" rx="32" ry="26"/><ellipse cx="140" cy="168" rx="30" ry="24"/><ellipse cx="62" cy="186" rx="18" ry="13"/><ellipse cx="100" cy="113" rx="9" ry="4"/></g>`,
-  msg:"Muuu… digo, miau. Con su manchita en el lugar más chistoso de todos."},
- {name:"Siamés", base:"#f4e8d3", line:"#d8c4a3", eyes:["#5aa9e6","#5aa9e6"], tail:"#4a3426", inner:"#7a5a48",
-  over:`<defs><radialGradient id="sm"><stop offset="0" stop-color="#4a3426"/><stop offset=".55" stop-color="#4a3426" stop-opacity=".85"/><stop offset="1" stop-color="#4a3426" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="100" cy="102" r="36" fill="url(#sm)"/><rect x="40" y="10" width="120" height="44" fill="#4a3426"/><rect x="60" y="196" width="80" height="30" fill="#4a3426"/>`,
-  msg:"Ojos azul cielo y carita de chocolate. Platicador y celoso: quiere tus mimos solo para él."},
- {name:"Amarilloso", base:"#f2a541", line:"#c97a22", eyes:["#9ccc65","#9ccc65"], over:stripes("#d47f22"),
-  msg:"Naranja como una tarde de diciembre. Come de más, duerme de más y te quiere de más."},
- {name:"Gris rata", base:"#8f9ba7", line:"#6b7782", eyes:["#e8b53e","#e8b53e"],
-  msg:"Gris parejito, suavecito como cobija recién lavada. Perfecto para acurrucarse."},
- {name:"Gris común atigrado", base:"#a2a6aa", line:"#6d7277", eyes:["#c5d86d","#c5d86d"], over:stripes("#5c6166")+`<ellipse cx="100" cy="118" rx="18" ry="12" fill="#e9e6df"/>`,
-  msg:"El clásico de clásicos, con su M en la frente. Común solo de nombre: es único."},
- {name:"Blanco", base:"#fdfdfb", line:"#dcd6cf", eyes:["#6ec6ff","#6ec6ff"],
-  msg:"Blanco como la primera nevada. Tranquilo, limpio y un poquito dramático."},
- {name:"Calicó", base:"#fbf8f2", line:"#d9cfc2", eyes:["#e0a83a","#e0a83a"],
-  over:`<g><ellipse cx="66" cy="66" rx="30" ry="24" fill="#e88f3a"/><ellipse cx="136" cy="64" rx="26" ry="22" fill="#2e2a2a"/><ellipse cx="58" cy="160" rx="22" ry="30" fill="#2e2a2a"/><ellipse cx="146" cy="170" rx="22" ry="26" fill="#e88f3a"/></g>`,
-  tail:"#e88f3a", msg:"Tres colores y mil personalidades. Casi siempre es niña, y casi siempre manda."},
- {name:"Cárey", base:"#33241e", line:"#1f1512", eyes:["#e6b84a","#e6b84a"], tail:"#33241e",
-  over:`<g fill="#c4682a"><ellipse cx="70" cy="62" rx="20" ry="12" transform="rotate(-20 70 62)"/><ellipse cx="128" cy="96" rx="14" ry="9"/><ellipse cx="60" cy="150" rx="16" ry="22"/><ellipse cx="138" cy="176" rx="18" ry="12"/><ellipse cx="100" cy="132" rx="9" ry="6"/></g><g fill="#8a4a1e"><ellipse cx="120" cy="58" rx="12" ry="8"/><ellipse cx="84" cy="182" rx="14" ry="9"/><ellipse cx="150" cy="140" rx="9" ry="14"/></g>`,
-  msg:"Carey: carácter de tigre en abrigo de caramelo y chocolate. Tiene opiniones y las dice."},
- {name:"Blanco con gris y heterocromia", base:"#fbfbf9", line:"#d6d3cf", eyes:["#5aa9e6","#f2b33d"], tail:"#8f969c",
-  over:`<g fill="#8f969c"><path d="M40 10h120v45q-20 10-40 0-20-14-40 0-20 10-40 0z"/><ellipse cx="135" cy="160" rx="28" ry="32"/></g>`,
-  msg:"Un ojito de cielo y otro de miel. Para que te vea dos veces más bonita."},
- {name:"Café", base:"#8b5a3c", line:"#5e3b26", eyes:["#c9d35b","#c9d35b"], over:stripes("#6a4128"),
-  msg:"Color chocolate caliente. Tibio, dulce y perfecto para una noche fría."},
- {name:"Sorpresa navideña", base:"#f1d7b0", line:"#c9a77a", eyes:["#7fb36a","#7fb36a"], hat:true,
-  msg:"¡Llegaste al final! Este michi trae gorrito porque viene a desearte la Navidad más bonita. Te quiero."}
+ {name:"Azul ruso", base:"#8e9db0", line:"#66748a", eyes:["#36c46b","#36c46b"], nose:"#6d7887",
+  over:`<ellipse cx="80" cy="70" rx="40" ry="18" fill="#fff" opacity=".12"/>`,
+  fact:"Su pelo doble es azul plateado y las puntas parecen brillar. Sus ojos verde esmeralda son su sello.",
+  msg:"Elegante, tímido con extraños y súper leal con su persona favorita: o sea, tú."},
+ {name:"Bengalí", base:"#e5a94e", line:"#b57b2a", eyes:["#9fcf4f","#9fcf4f"], tailRings:"#3a2416",
+  over:spots("#7a4a1f","#2e1b10")+muzzle("#f6dcae"),
+  fact:"Desciende de cruzas con el gato leopardo asiático; por eso tiene rosetas como de felino salvaje.",
+  msg:"Mini leopardo de sala. Energía infinita y muchas ganas de jugar contigo."},
+ {name:"Sphynx", base:"#f0c3b2", line:"#c98f7c", eyes:["#b9d64a","#b9d64a"], ears:"big", wrinkles:true, inner:"#e79b96",
+  fact:"Parece pelón, pero tiene una pelusita finísima como de durazno. Y es calientito al tacto.",
+  msg:"Arruguitas, cero pelos y todo el amor del mundo. Perfecto para abrazar en invierno."},
+ {name:"Maine Coon", base:"#8a6a4a", line:"#5a432c", eyes:["#d9b13a","#d9b13a"], ears:"tuft", tailRings:"#4e3826", tailW:20,
+  over:stripes("#4e3826",6)+muzzle("#efe4d2"),
+  fact:"Es de las razas domésticas más grandes y tiene penachitos de lince en las puntas de las orejas.",
+  msg:"Gigante gentil: grandote por fuera, peluche por dentro."},
+ {name:"Ragdoll", base:"#f6eee2", line:"#d7c6ae", eyes:["#4c9be8","#4c9be8"], tail:"#5b4335", inner:"#8b6a5a",
+  over:`<defs><radialGradient id="rg"><stop offset="0" stop-color="#5b4335"/><stop offset=".55" stop-color="#5b4335" stop-opacity=".85"/><stop offset="1" stop-color="#5b4335" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="98" r="38" fill="url(#rg)"/><rect x="36" y="8" width="128" height="46" fill="#5b4335"/>`,
+  fact:"Su nombre significa «muñeca de trapo» porque muchos se ponen todos flojitos cuando los cargas.",
+  msg:"Ojos azul profundo y alma de cobija. Se deja apapachar sin quejarse."},
+ {name:"Scottish Fold", base:"#c9ccd1", line:"#8d9299", eyes:["#e3a33a","#e3a33a"], ears:"fold", tailRings:"#7d8289",
+  over:stripes("#7d8289"),
+  fact:"Sus orejitas dobladas hacia adelante vienen de una mutación natural; su carita parece de búho.",
+  msg:"Cara de búho, mirada de «¿y mi comida?». Imposible no quererlo."},
+ {name:"Abisinio", base:"#c6783a", line:"#8e4f22", eyes:["#c7b23a","#c7b23a"], ears:"big",
+  over:dots("#7a4220",170,1.4)+muzzle("#f2d2a8"),
+  fact:"Cada pelo tiene bandas de varios colores (pelo «agutí»), por eso brilla como arena al sol.",
+  msg:"Aventurero, curioso y siempre en las alturas. Se trepa hasta a tu corazón."},
+ {name:"Bombay", base:"#151519", line:"#000", eyes:["#e08a2b","#e08a2b"], nose:"#2a2a2e", inner:"#3a2e33", wl:true,
+  over:`<ellipse cx="84" cy="66" rx="26" ry="12" fill="#fff" opacity=".14"/><ellipse cx="72" cy="150" rx="12" ry="30" fill="#fff" opacity=".08"/>`,
+  fact:"Lo criaron para parecer una pantera en miniatura: negro brillante como charol y ojos cobre.",
+  msg:"Pantera de bolsillo. Te sigue por toda la casa como perrito."},
+ {name:"Savannah", base:"#e3c06f", line:"#a88a42", eyes:["#c5d45a","#c5d45a"], ears:"big", tailRings:"#22180f",
+  over:spots("#22180f")+muzzle("#f7ebcf"),
+  fact:"Viene de cruzas con el serval africano: orejas enormes, patas largas y manchas negras.",
+  msg:"Mitad gato, mitad safari. Salta altísimo, igual que mi corazón cuando te veo."},
+ {name:"Lykoi", base:"#5f5f62", line:"#3a3a3d", eyes:["#e7c34a","#e7c34a"], ears:"big", wl:true, nose:"#b48d86", inner:"#9c8580",
+  over:dots("#e8e6e3",220,1.6)+`<g fill="#b8a69f"><ellipse cx="82" cy="90" rx="17" ry="16"/><ellipse cx="118" cy="90" rx="17" ry="16"/><ellipse cx="100" cy="112" rx="15" ry="11"/></g>`,
+  fact:"Le dicen «gato lobo»: su pelo ruano y la carita casi sin pelo vienen de una mutación natural.",
+  msg:"Aspecto de hombre lobo, corazón de algodón de azúcar."},
+ {name:"Toyger", base:"#ee8a2a", line:"#b55e14", eyes:["#d6c13a","#d6c13a"], tailRings:"#2b1a0e",
+  over:stripes("#2b1a0e",7)+muzzle("#fbe7c6"),
+  fact:"Su nombre viene de «toy tiger»: lo criaron a propósito para parecer un tigrito de juguete.",
+  msg:"Tigre de juguete con rayas de verdad. Ruge bajito y ronronea fuerte."},
+ {name:"Khao Manee", base:"#fefefe", line:"#d8d3cc", eyes:["#3f9cff","#e8b41f"],
+  fact:"Raza antigua de Tailandia cuyo nombre significa «gema blanca»; muchos tienen un ojo de cada color.",
+  msg:"Blanco como la nieve de esta página y con ojos de joya. Rarísimo y precioso, como tú."},
+ {name:"Habana Brown", base:"#7a452c", line:"#4c2816", eyes:["#57c46b","#57c46b"], nose:"#a06650", whisk:"#c79a80", inner:"#b57766",
+  over:`<ellipse cx="84" cy="66" rx="24" ry="10" fill="#fff" opacity=".1"/>`,
+  fact:"Es color chocolate de pies a cabeza, ¡hasta los bigotes y la nariz son cafés! Y sus ojos son verdes.",
+  msg:"Chocolate con menta en forma de gato. Dulce y raro de encontrar."},
+ {name:"Mau egipcio", base:"#cfd3d8", line:"#8f959c", eyes:["#a8d43a","#a8d43a"], tailRings:"#3b3f45",
+  over:spots("#3b3f45")+`<g stroke="#3b3f45" stroke-width="4" stroke-linecap="round"><path d="M100 46v18M88 50l4 13M112 50l-4 13"/></g>`,
+  fact:"Sus manchas son naturales y es de los gatos domésticos más veloces. Sus ojos son verde grosella.",
+  msg:"Plateado, manchado y rapidísimo. Pero cuando llega a ti, se queda quieto."},
+ {name:"Van turco", base:"#fdfcf9", line:"#d9d0c4", eyes:["#e2a23a","#5aa9e6"], tail:"#d47a28", tailRings:"#a8561a", hat:true,
+  over:`<g fill="#d47a28"><path d="M40 10h55v46q-14 8-30 2-14-6-25 0z"/><path d="M105 10h55v48q-11-6-25 0-16 6-30-2z"/></g>`,
+  fact:"Es blanco con color solo en la cabeza y la cola, y a diferencia de casi todos los gatos… ¡le encanta nadar!",
+  msg:"Llegaste a la puerta 15 🎄 Este michi trae gorrito para desearte la Navidad más bonita. Te quiero."}
 ];
 
 function catSVG(c, i){
-  const id = "k"+i, t = c.tail || c.base, inner = c.inner || "#f2a7b4";
+  const id = "k"+i, t = c.tail || c.base, inner = c.inner || "#f2a7b4", tw = c.tailW || 14;
   const eye = (x,col) => `<g class="blink" style="transform-origin:${x}px 88px"><ellipse cx="${x}" cy="88" rx="10" ry="12" fill="${col}"/><ellipse cx="${x}" cy="89" rx="3.4" ry="9" fill="#1b1414"/><circle cx="${x+3}" cy="83" r="2.8" fill="#fff"/></g>`;
-  const hat = c.hat ? `<path d="M56 56q40-38 90-4l-14 22q-30-14-60 0z" fill="#d0303a"/><path d="M146 52q22-12 30 18" stroke="#d0303a" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="178" cy="74" r="10" fill="#fff"/><rect x="52" y="58" width="96" height="16" rx="8" fill="#fff" transform="rotate(-6 100 66)"/>` : "";
+  const E = {
+    n:   {o:"M56,72 L60,26 L94,50Z M144,72 L140,26 L106,50Z", i:"M64,62 L66,38 L84,52Z M136,62 L134,38 L116,52Z"},
+    big: {o:"M54,76 L52,10 L96,50Z M146,76 L148,10 L104,50Z", i:"M62,64 L60,24 L86,50Z M138,64 L140,24 L114,50Z"},
+    tuft:{o:"M56,72 L58,22 L94,50Z M144,72 L142,22 L106,50Z", i:"M64,62 L65,36 L84,52Z M136,62 L135,36 L116,52Z"},
+    fold:{o:"M58,60 Q60,40 84,46 Q74,60 58,60Z M142,60 Q140,40 116,46 Q126,60 142,60Z", i:""}
+  }[c.ears||"n"];
+  const tufts = c.ears==="tuft" ? `<path d="M58 24l-4-14M58 24l2-15M142 24l4-14M142 24l-2-15" stroke="${c.line}" stroke-width="2.5" stroke-linecap="round"/>` : "";
+  const tailP = "M138 200Q180 196 170 140Q163 98 176 66Q182 50 170 44";
+  const rings = c.tailRings ? `<path d="${tailP}" stroke="${c.tailRings}" stroke-width="${tw}" fill="none" stroke-dasharray="7 13" stroke-linecap="butt"/>` : "";
+  const wr = c.wrinkles ? `<g stroke="#c98f7c" stroke-width="2" fill="none" stroke-linecap="round"><path d="M84 60q16-6 32 0M88 68q12-5 24 0M86 52q14-5 28 0M76 134q24 10 48 0M80 142q20 8 40 0"/></g>` : "";
+  const hat = c.hat ? `<path d="M56 56q40-38 90-4l-14 22q-30-14-60 0z" fill="#d0303a"/><path d="M146 52q-24-30-46-34" stroke="#d0303a" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="96" cy="18" r="10" fill="#fff"/><rect x="52" y="58" width="96" height="16" rx="8" fill="#fff" transform="rotate(-6 100 66)"/>` : "";
+  const wk = c.whisk || (c.wl ? "#cfcfcf" : "#4a3a3a");
   return `<svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gato ${c.name}">
-  <defs><clipPath id="${id}"><circle cx="100" cy="90" r="48"/><ellipse cx="100" cy="162" rx="56" ry="56"/><polygon points="56,72 60,26 94,50"/><polygon points="144,72 140,26 106,50"/><ellipse cx="82" cy="212" rx="14" ry="9"/><ellipse cx="118" cy="212" rx="14" ry="9"/></clipPath></defs>
-  <path class="tailw" d="M140 196q46-4 38-62q-3-16 10-22" stroke="${c.line}" stroke-width="18" fill="none" stroke-linecap="round"/>
-  <path class="tailw" d="M140 196q46-4 38-62q-3-16 10-22" stroke="${t}" stroke-width="13" fill="none" stroke-linecap="round"/>
-  <g fill="${c.base}" stroke="${c.line}" stroke-width="3">
+  <defs><clipPath id="${id}"><circle cx="100" cy="90" r="48"/><ellipse cx="100" cy="162" rx="56" ry="56"/><path d="${E.o}"/><ellipse cx="82" cy="212" rx="14" ry="9"/><ellipse cx="118" cy="212" rx="14" ry="9"/></clipPath></defs>
+  <g class="tailw">
+    <path d="${tailP}" stroke="${c.line}" stroke-width="${tw+5}" fill="none" stroke-linecap="round"/>
+    <path d="${tailP}" stroke="${t}" stroke-width="${tw}" fill="none" stroke-linecap="round"/>${rings}
+  </g>
+  <g fill="${c.base}" stroke="${c.line}" stroke-width="3" stroke-linejoin="round">
     <ellipse cx="100" cy="162" rx="56" ry="56"/>
-    <polygon points="56,72 60,26 94,50" stroke-linejoin="round"/><polygon points="144,72 140,26 106,50" stroke-linejoin="round"/>
+    <path d="${E.o}"/>
     <circle cx="100" cy="90" r="48"/>
     <ellipse cx="82" cy="212" rx="14" ry="9"/><ellipse cx="118" cy="212" rx="14" ry="9"/>
   </g>
   <g clip-path="url(#${id})">${c.over||""}</g>
-  <polygon points="64,62 66,38 84,52" fill="${inner}"/><polygon points="136,62 134,38 116,52" fill="${inner}"/>
+  ${c.ears==="fold" ? `<path d="${E.o}" fill="${c.base}" stroke="${c.line}" stroke-width="3"/>` : `<path d="${E.i}" fill="${inner}"/>`}
+  ${tufts}${wr}
   <circle cx="70" cy="106" r="7" fill="#ff8fa3" opacity=".35"/><circle cx="130" cy="106" r="7" fill="#ff8fa3" opacity=".35"/>
   ${eye(82,c.eyes[0])}${eye(118,c.eyes[1])}
   <path d="M94 101h12l-6 7z" fill="${c.nose||"#f08a9b"}"/>
-  <path d="M100 108q-5 8-12 4M100 108q5 8 12 4" stroke="#3a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <g stroke="${c.base==="#2b2b33"||c.base==="#33241e"?"#bbb":"#4a3a3a"}" stroke-width="1.4" opacity=".7"><path d="M76 106l-28-4M76 110l-28 4M124 106l28-4M124 110l28 4"/></g>
+  <path d="M100 108q-5 8-12 4M100 108q5 8 12 4" stroke="${c.wl?"#d8c8c8":"#3a2a2a"}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g stroke="${wk}" stroke-width="1.4" opacity=".75"><path d="M76 106l-28-4M76 110l-28 4M124 106l28-4M124 110l28 4"/></g>
   <path d="M60 132q40 18 80 0" stroke="#c8323a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="144" r="7" fill="#f2c14e" stroke="#c49422" stroke-width="2"/>
   ${hat}
 </svg>`;
 }
 
 // ---------- Calendario ----------
-const order = [7,2,10,5,12,1,9,4,11,3,8,6]; // puertas revueltas como un calendario real
-const KEY = "adviento-gatos-v1";
+const order = [7,2,13,10,5,15,1,9,4,12,11,3,14,8,6];
+const KEY = "adviento-gatos-v2";
 let opened = [];
 try { opened = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch(e) {} };
 
 const grid = document.getElementById("grid");
-grid.innerHTML = order.map((d,k) => {
-  const c = cats[d-1];
-  return `<div class="cell${opened.includes(d)?" open":""}" data-d="${d}">
-    <div class="inside">${catSVG(c,"g"+d)}<span class="tag">${d}</span></div>
+grid.innerHTML = order.map((d,k) => `<div class="cell${opened.includes(d)?" open":""}" data-d="${d}">
+    <div class="inside">${catSVG(cats[d-1],"g"+d)}<span class="tag">${d}</span></div>
     <button class="reopen" type="button" aria-label="Ver otra vez al gato del día ${d}"></button>
     <button class="door ${k%2?"c":"r"}" type="button" aria-label="Abrir puerta ${d}"><b>${d}</b><span class="knob"></span></button>
-  </div>`;
-}).join("");
+  </div>`).join("");
 
 const count = document.getElementById("count");
-const upd = () => count.textContent = opened.length === 12 ? "¡Abriste las 12 puertas! 🎄" : `${opened.length} de 12 puertas abiertas`;
+const upd = () => count.textContent = opened.length === cats.length ? "¡Abriste las 15 puertas! 🎄" : `${opened.length} de 15 puertas abiertas`;
 upd();
 
 const modal = document.getElementById("modal");
@@ -187,6 +232,7 @@ function show(d){
   document.getElementById("mDay").textContent = "Puerta " + d;
   document.getElementById("mName").textContent = c.name;
   document.getElementById("mCat").innerHTML = catSVG(c,"m"+d);
+  document.getElementById("mFact").textContent = c.fact;
   document.getElementById("mMsg").textContent = c.msg;
   modal.classList.add("show");
   document.getElementById("mClose").focus();
